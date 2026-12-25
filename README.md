@@ -2,13 +2,13 @@
 
 senlattice is a touch instrument for phones. The screen is a lattice (grid) of square cells. Each cell plays one note.
 
-This is an unofficial fan work. Neither LΛMPLIGHT nor Hojo Minori made it.
+This is an unofficial fan app not made by hand. Neither LΛMPLIGHT nor Hojo Minori made it.
 
 ## How to use
 
 ### Install on an iPhone
 
-1. Open the app page in Safari.
+1. Open the [app page](https://xenproxy.github.io/senlattice/) in Safari.
 2. Select **Share**, then **Add to Home Screen**.
 3. Open the app from the new icon while you are online. After that, it also works offline.
 
@@ -20,12 +20,12 @@ The center cell is the tonic. Each step to the right adds the Host interval. Eac
 
 ### Open the menu
 
-Touch the line of the circle in the center and hold for 1 second. To close the menu, touch outside it.
+Touch the outline of the circle in the center and hold for 1 second. To close the menu, touch outside it.
 
 | Control | Function |
 |---|---|
 | `!` | Sets the tonic frequency. You can type a number or a formula. |
-| Quantization | Divides the octave into equal steps (edo). Type `0` for no quantization. |
+| Quantization | Snaps dimension ratios to equal divisions of 1D (an "edo"). Type `0` for no quantization. |
 | Three bars | Shows teleportable cells (see below). |
 | Host, Guest | Set the dimension of each axis. |
 | Definition chord | Records a new Definition chord. |
@@ -78,7 +78,7 @@ These parts are not exact statements of the original theory:
 
 ## Code
 
-A large language model that worked as a coding agent (Claude Sonnet 5.6) wrote all of the code while I directed the design. The model made these contributions:
+A large language model that worked as a coding agent wrote all of the code while I directed the design. The model made these contributions:
 
 - The touch controls, which stop page movement and the press-and-hold menus of the phone
 - A port of the color wheel generator that I supplied
@@ -88,7 +88,7 @@ A large language model that worked as a coding agent (Claude Sonnet 5.6) wrote a
 - The pedal icon and the Home Screen icon
 - Offline support
 - The first proposals for many sizes and timings
-- The first draft of this README.md
+- The first drafts of this README.md
 
 ## Reference
 
