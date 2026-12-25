@@ -45,6 +45,8 @@ All core concepts in senlattice come from two creators.
 
 Website: <https://lamplight0.sakura.ne.jp/a/>
 
+YouTube: <https://youtube.com/@l4mplight>
+
 These concepts come from the Shasavistic music theory of LΛMPLIGHT:
 
 - The tonic (written `!`)
@@ -157,7 +159,7 @@ The **pedal button** works like the sustain pedal of a piano for easier voice ed
 
 Teleportable cells are other cells that play the same pitch or pitch class. A pitch class is a note in any 1D position.
 
-This switch works only with Quantization. Move your finger up or down on the three bars.
+This switch works only with Quantization. Swipe or hold and move your finger up or down on the three bars.
 
 - **Top:** shows cells with the same pitch classes as the playing cells
 - **Middle:** off
