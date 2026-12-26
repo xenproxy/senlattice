@@ -20,20 +20,22 @@ The center cell is the tonic. Each step to the right adds the Host interval. Eac
 
 ### Open the menu
 
-Touch the outline of the circle in the center and hold for 1 second. To close the menu, touch outside it.
+Touch the tonic circle (the circle outline in the center) and hold for 1 second. A confirmation wedge shows your progress. To close the menu, touch outside it.
 
 | Control | Function |
 |---|---|
-| `!` | Sets the tonic frequency. You can type a number or a formula. |
-| Quantization | Snaps dimension ratios to equal divisions of 1D (an "edo"). Type `0` for no quantization. |
-| Three bars | Shows teleportable cells (see below). |
+| `!` text box | Sets the tonic frequency. You can type a number or a formula. |
+| Quantization text box | Snaps dimension ratios to equal divisions of 1D (an "edo"). Type `0` for no Quantization. |
+| show teleports switch | Shows teleportable cells (see below). |
 | Host, Guest | Set the dimension of each axis. |
-| Definition chord | Records a new Definition chord. |
-| Chevrons (bottom left) | Starts voicing mode. |
-| Half circle (top left) | Changes between the dark theme and the light theme. |
-| Ring (top right) | Toggles the Pitch Class Diagram. |
+| edit Definition chord button | Records a new Definition chord. |
+| edit voicings button (bottom left) | Starts voicing mode. |
+| theme toggle (top left) | Changes between the dark theme and the light theme. |
+| diagram toggle (top right) | Shows or hides the Pitch Class Diagram. |
 
-To leave a mode, touch the X or hold the circle.
+Each button at a screen edge also responds between the button and that edge.
+
+To leave a mode, touch the close to menu button or hold the tonic circle.
 
 The [Reference](#reference) section explains dimensions, colors, voicing, and the Pitch Class Diagram.
 
@@ -68,14 +70,14 @@ YouTube: <https://youtube.com/@hojominori>
 These concepts come from Hojo Minori:
 
 - The [Pitch Class Diagram](https://mino-ri.github.io/music/pitch_class.html), with its muted notes and connection lines
-- A color for each prime, with a hue angle that comes from the octave-reduced prime
+- A color for each prime, with a hue angle that comes from the prime after 1D reduction
 
 ### My interpretations
 
 These parts are not exact statements of the original theory:
 
-- **Host to the right:** LΛMPLIGHT only states that left and right are the second dimension, which is the Host dimension that LΛMPLIGHT actively uses. The rightward direction, and the use of other Host dimensions, are my extrapolation.
-- **Octave reduction:** I made the results of my formula agree with the voicings on LΛMPLIGHT's website.
+- **Host to the right:** LΛMPLIGHT only states that left and right are the second dimension, which is the Host dimension that LΛMPLIGHT actively uses. The rightward direction using other Host intervals is my extrapolation.
+- **1D reduction:** I made the results of my formula agree with the voicings on LΛMPLIGHT's website.
 - **Lattice cell colors:** My two-row method is only an approximation to guess the functions in a set of pitches.
 
 ## Code
@@ -85,9 +87,9 @@ A large language model that worked as a coding agent wrote all of the code while
 - The touch controls, which stop page movement and the press-and-hold menus of the phone
 - A port of the color wheel generator that I supplied
 - The soft start and end of each note
-- The quantization method: it rounds each interval, then adds the intervals
+- The Quantization method: it rounds each dimension, then adds the results
 - The search for the path with the fewest muted cells in the Pitch Class Diagram
-- The pedal icon and the Home Screen icon
+- The sustain pedal icon and the Home Screen icon
 - Offline support
 - The first proposals for many sizes and timings
 - The first drafts of this README.md
@@ -96,7 +98,9 @@ A large language model that worked as a coding agent wrote all of the code while
 
 ### Dimensions
 
-Dimension *n* uses the *n*th prime number, *p*. The app divides *p* by 2 once or twice to make the interval smaller.
+A **dimension** is a reduced prime ratio. It works in both directions: you can multiply by the ratio or divide by it. An **interval** is more general. It can combine dimensions, and it is mainly a ratio from 1 upward.
+
+Dimension *n* uses the *n*th prime number, *p*. The app divides *p* by 2 once or twice to make the ratio smaller.
 
 | Dimension | 2D | 3D | 4D | 5D |
 |---|---|---|---|---|
@@ -126,11 +130,11 @@ Hold these three cells for 1 second:
 2. The cell to its right
 3. One cell in the row above
 
-The app saves this shape. In this version, the shape does not change the colors.
+A confirmation wedge goes around the chord. The app saves this shape. In this version, the shape does not change the colors.
 
 ### Voicing
 
-A voicing sets the 1D positions that each note of a chord plays. Each 1D position is one octave higher or lower than the next. The central position is 0D. A voice is a position that plays.
+A voicing sets the 1D positions that each note of a chord plays. Each 1D position is 1D (one octave) higher or lower than the next. The central position is 0D. A voice is a position that plays.
 
 1. Start voicing mode from the menu.
 2. Hold a chord.
@@ -144,22 +148,22 @@ To add or remove a voice of a note:
 
 If you do not move the square, this mutes or unmutes the central position (0D).
 
-The app uses the voicing only when you hold exactly the same cells. Small chord shapes at the bottom left show your saved voicings. To delete a voicing, set each note to play only its central position.
+The app uses the voicing only when you hold exactly the same cells. Your saved voicings show as small chord shapes at the bottom left. To delete a voicing, set each note to play only its central position.
 
-The **pedal button** works like the sustain pedal of a piano for easier voice editing. Tap it to switch it on or off.
+The **sustain pedal button** works like the sustain pedal of a piano for easier voice editing. Tap it to turn sustain on or off. Or hold it, and sustain releases when you lift your finger.
 
-| Mark | Meaning |
+| 1D position icon | Meaning |
 |---|---|
-| Center disk | The note plays in its central position. |
-| Center circle | The note does not play in its central position. |
-| Chevron | The note plays in this higher or lower position. |
-| Small dot | This position is silent. |
+| unmuted center (disk) | The note plays in its central position. |
+| muted center (circle) | The note does not play in its central position. |
+| unmuted chevron | The note plays in this higher or lower position. |
+| muted dot | This position is silent. |
 
 ### Teleportable cells
 
 Teleportable cells are other cells that play the same pitch or pitch class. A pitch class is a note in any 1D position.
 
-This switch works only with Quantization. Swipe or hold and move your finger up or down on the three bars.
+The show teleports switch works only with Quantization. Swipe it, or hold it and move your finger up or down.
 
 - **Top:** shows cells with the same pitch classes as the playing cells
 - **Middle:** off
@@ -167,10 +171,12 @@ This switch works only with Quantization. Swipe or hold and move your finger up 
 
 ### Pitch Class Diagram
 
-The top of the ring is the tonic. Pitch rises clockwise, and one turn is one 1D interval. With Quantization, small dots show the steps.
+The top of the ring is the tonic. Pitch rises clockwise, and one turn is 1D. With Quantization, small dots show the steps.
 
 - **Large dot:** a note that plays
 - **Large dot with a ring:** the base note
-- **Hollow dot:** a muted note
+- **Small ring:** a muted note, or a note on the path to the base note
 - **Colored line:** a Host or Guest interval between the notes of your chord
-- **Thin line:** the missing path from the tonic to the chord
+- **Thin line:** the missing path from the tonic to the base note
+
+The app joins the tonic and all the notes of your chord with as few muted intervals as possible. Between equal paths from the tonic, it takes the lower dimension before the higher, and goes up before down
